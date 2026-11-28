@@ -71,6 +71,7 @@
     }
     const G = window.G; if (!G) return;
     if (a === 'panel') return panelAbierto() ? cerrarPanel() : abrirPanel();
+    if (window.CanvaMoli && CanvaMoli.activo() && /^(sig|ant|pagS|pagA|escS|escA)$/.test(a)) return CanvaMoli.mover(/^(sig|pagS|escS)$/.test(a) ? 1 : -1);   // 🎨 presentación de Canva en pantalla
     if (a === 'sig' || a === 'ant' || a === 'pagS' || a === 'pagA') { const d = a === 'sig' || a === 'pagS' ? 1 : -1, sh = document.getElementById('sheet');
       if (sh && sh.style.display === 'block') for (const s of [`[data-nav="${d}"]`, `[data-cv="${d}"]`, `[data-pp="${d}"]`]) { const b = sh.querySelector(s); if (b && !b.disabled) return b.click(); }
       const bb = document.getElementById('bibBar'); if (bb && bb.classList.contains('on')) { const b = document.getElementById(d > 0 ? 'bibNext' : 'bibPrev'); if (b) return b.click(); }   // los juegos: disco siguiente / anterior

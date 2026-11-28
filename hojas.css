@@ -1519,3 +1519,6 @@ body.editando::after { content: ''; position: fixed; inset: 0; border: 5px solid
 .gl-it:hover { transform: translateY(-.3em) rotate(-1deg); }
 .gl-it img { flex: 1; min-height: 0; width: 100%; object-fit: contain; border-radius: .5em; background: #f1f5f9; }
 .gl-it b { font: 900 1.05em "Trebuchet MS", system-ui, sans-serif; color: #065f46; margin-top: .35em; } .gl-it small { font: 700 .78em "Trebuchet MS", system-ui, sans-serif; color: #475569; }
+/* 🎨 Conectar con Canva (sólo docente): arriba a la derecha de la presentación */
+.cv-canva { position: absolute; right: .6em; top: .5em; z-index: 5; border: .14em solid #fff; border-radius: 999px; padding: .35em .9em; font: 900 .8em "Trebuchet MS", system-ui, sans-serif; color: #fff; background: linear-gradient(90deg, #7c3aed, #06b6d4); box-shadow: 0 .2em .6em rgba(0,0,0,.3); cursor: pointer; opacity: .85; }
+.cv-canva:hover { opacity: 1; transform: scale(1.04); }
