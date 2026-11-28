@@ -1,0 +1,22 @@
+# Puente de Molí con Canva. Despliegue: `npx wrangler deploy` dentro de canva/worker (ver ../README.md)
+name = "moli-canva"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+FIREBASE_PROJECT = "ciencia6abcd"
+# Dónde está publicado Molí (para CORS y para avisar a la página cuando se termina de conectar). Varios: separados por coma.
+ALLOWED_ORIGINS = "https://TU-DOMINIO.pages.dev"
+APP_ORIGIN = "https://TU-DOMINIO.pages.dev"
+# Debe ser EXACTAMENTE la misma «Redirect URL» registrada en el Developer Portal de Canva.
+REDIRECT_URI = "https://moli-canva.TU-USUARIO.workers.dev/canva/callback"
+CANVA_CLIENT_ID = "PEGA-AQUI-EL-CLIENT-ID"   # el Client ID no es secreto
+
+# Crear una vez:  npx wrangler kv namespace create CANVA_KV   (y pegar el id aquí)
+[[kv_namespaces]]
+binding = "CANVA_KV"
+id = "PEGA-AQUI-EL-ID-DEL-KV"
+
+# SECRETOS (no van en este archivo; se cargan con `npx wrangler secret put NOMBRE`):
+#   CANVA_CLIENT_SECRET   el client secret de Canva
+#   TOKEN_KEY             clave para cifrar tokens: 32 bytes en base64  ->  openssl rand -base64 32
